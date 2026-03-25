@@ -1,36 +1,93 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🌐 Tradutor Code
 
-## Getting Started
+Um tradutor de texto simples, rápido e funcional, inspirado em ferramentas modernas como o Google Translate.  
+Permite traduzir textos em tempo real entre diferentes idiomas utilizando uma API externa.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## 🚀 Tecnologias utilizadas
+
+- Next.js
+- React
+- TypeScript
+- TailwindCSS
+- API MyMemory (tradução)
+
+---
+
+## ✨ Funcionalidades
+
+- 🌍 Tradução entre múltiplos idiomas
+- 🔄 Troca rápida entre idiomas (swap)
+- ⏱️ Tradução automática com debounce
+- ⚡ Feedback visual de carregamento
+- 📱 Layout responsivo
+- 🎯 Interface simples e intuitiva
+
+---
+
+## 🧠 Lógica principal
+
+A tradução acontece automaticamente sempre que o usuário digita:
+
+- Uso de `useEffect` para observar mudanças no texto e idiomas
+- `setTimeout` para criar um **debounce** (evita muitas requisições)
+- Consumo da API:
+
+```ts
+const url = `https://api.mymemory.translated.net/get?q=${text}&langpair=${from}|${to}`;
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🔁 Troca de idiomas
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+O botão de swap inverte os idiomas e mantém a experiência fluida:
 
-## Learn More
+```ts
+const handleSwapLanguages = () => {
+  setPrimaryLanguage(secundaryLanguage);
+  setSecundaryLanguage(primaryLanguage);
+  setTextTranslate(translatedText);
+};
+```
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 📂 Estrutura do projeto
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+src/
+ ├── app/
+ │    └── page.tsx
+ ├── components/
+ │    ├── Header.tsx
+ │    ├── Main.tsx
+ │    └── Footer.tsx
+```
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 🎯 Aprendizados
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Controle de estado com React
+- Uso de `useEffect` com debounce
+- Consumo de API externa
+- UX focada em feedback e fluidez
+- Organização de componentes no Next.js
+
+---
+
+## 📸 Preview
+
+Interface inspirada em tradutores modernos, com foco em simplicidade e usabilidade.
+
+---
+
+## 👨‍💻 Autor
+
+Desenvolvido por **Felipe de Lima Passarelli**
+
+- GitHub: https://github.com/Felipe-de-Lima-Passarelli
+
+---
